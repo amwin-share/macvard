@@ -1,0 +1,5 @@
+# macOS
+.DS_Store
+
+# Gamla versionen av behorigheter.sh (fungerar inte på nya macOS)
+behorigheter_gammal.sh

@@ -1,4 +1,4 @@
-# CoreCare 64
+# CoreCare for Mac
 
 En Mac-app i SwiftUI som kör MacVård-skripten i ett eget fönster.
 Se [README i huvudmappen](../README.md) för alla verktyg och hur de fungerar.

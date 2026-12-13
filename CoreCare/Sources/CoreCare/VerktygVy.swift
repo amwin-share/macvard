@@ -68,13 +68,32 @@ struct VerktygVy: View {
                 .frame(maxHeight: .infinity)
 
                 if korare.kor {
+                    // Snabbknappar: skickar samma svar som om du skrev dem i terminalen.
+                    HStack(spacing: 10) {
+                        Text("Svara:").font(.system(size: 13)).foregroundColor(Tema.gra)
+                        // Ja och Nej behövs bara i de gula verktygen, som kan ändra något.
+                        if verktyg.lage == .andrar {
+                            Button("Ja") { korare.skicka("ja") }
+                                .buttonStyle(TemaKnapp(farg: Tema.gul))
+                                .help("Skickar \"ja\". Bara då ändrar skriptet något.")
+                            Button("Nej") { korare.skicka("nej") }
+                                .buttonStyle(TemaKnapp(farg: Tema.gra))
+                                .help("Skickar \"nej\". Inget ändras.")
+                        }
+                        Button("0 Klar") { korare.skicka("0") }
+                            .buttonStyle(TemaKnapp(farg: Tema.gra))
+                            .help("Skickar 0: avbryter eller går tillbaka.")
+                        Spacer()
+                    }
+                    .padding(.top, 12)
+
                     HStack(spacing: 10) {
                         Text(">").font(Tema.mono(13, .bold)).foregroundColor(Tema.gron)
-                        TextField("Skriv ditt svar och tryck Enter, t.ex. ja, 0 eller en siffra", text: $svar)
+                        TextField("Eller skriv en siffra eller ett namn och tryck Enter", text: $svar)
                             .textFieldStyle(.plain)
                             .font(Tema.mono(13))
                             .onSubmit(skicka)
-                        Button("SKICKA", action: skicka)
+                        Button("Skicka", action: skicka)
                             .buttonStyle(TemaKnapp(farg: Tema.gron))
                     }
                     .padding(10)

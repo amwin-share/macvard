@@ -1,12 +1,12 @@
-# MacVård + CoreCare 64
+# MacVård + CoreCare for Mac
 
 **Svenska** · [English below](#english)
 
 Egna verktyg för att hålla en Mac säker och ren, utan att köpa ett städprogram.
-MacVård är sju skript för Terminalen. CoreCare 64 är en Mac-app (SwiftUI) som kör samma skript i ett eget fönster.
+MacVård är sju skript för Terminalen. CoreCare for Mac är en Mac-app (SwiftUI) som kör samma skript i ett eget fönster.
 
 <!-- SKÄRMBILD: lägg en bild av CoreCare i docs/skarmbild.png och ta bort den här kommentaren. -->
-![CoreCare 64: översikten](docs/skarmbild.png)
+![CoreCare for Mac: översikten](docs/skarmbild.png)
 
 ## Varför jag byggde det
 
@@ -124,9 +124,9 @@ MacVard/
 # English
 
 My own tools for keeping a Mac secure and clean, instead of buying a cleaner app.
-MacVård ("Mac care") is seven Terminal scripts. CoreCare 64 is a macOS app (SwiftUI) that runs the same scripts in its own window.
+MacVård ("Mac care") is seven Terminal scripts. CoreCare for Mac is a macOS app (SwiftUI) that runs the same scripts in its own window.
 
-![CoreCare 64: overview](docs/skarmbild.png)
+![CoreCare for Mac: overview](docs/skarmbild.png)
 
 ## Why I built it
 

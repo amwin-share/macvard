@@ -7,7 +7,7 @@ struct CoreCareApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
     var body: some Scene {
-        WindowGroup("CoreCare 64") {
+        WindowGroup("CoreCare") {
             Huvudvy()
                 .frame(minWidth: 1100, minHeight: 760)
                 .preferredColorScheme(.dark)

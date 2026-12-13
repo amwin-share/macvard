@@ -10,8 +10,8 @@ struct OversiktVy: View {
     }
 
     private var rubrik: String {
-        if data.skydd.isEmpty { return "KOLLAR MACEN..." }
-        return data.allaOK ? "MACEN MÅR BRA" : "NÅGOT BEHÖVER KOLLAS"
+        if data.skydd.isEmpty { return "Kollar Macen..." }
+        return data.allaOK ? "Macen mår bra" : "Något behöver kollas"
     }
 
     private var cacheText: String {
@@ -49,7 +49,7 @@ struct OversiktVy: View {
                         }
                         .padding(14)
                         .overlay(RoundedRectangle(cornerRadius: 4).stroke(Tema.kant, lineWidth: 1))
-                        Button("KÖR SÄKERHETSKOLL") { oppna(verktyg("sakerhet"), true) }
+                        Button("Kör säkerhetskoll") { oppna(verktyg("sakerhet"), true) }
                             .buttonStyle(TemaKnapp(farg: Tema.gron))
                     }
                 }
@@ -60,23 +60,23 @@ struct OversiktVy: View {
             HStack(alignment: .top, spacing: 24) {
                 liten(nummer: "01 // CACHE", farg: Tema.gul, titel: "Cache", varde: cacheText, vardeFarg: Tema.gul,
                       text: "Tillfälliga filer från appar och webbläsare. De byggs upp igen av sig själva.") {
-                    Button("VISA") { oppna(verktyg("cachevisa"), true) }
+                    Button("Visa") { oppna(verktyg("cachevisa"), true) }
                         .buttonStyle(TemaKnapp(farg: Tema.gron))
                     Spacer()
-                    Button("RENSA") { oppna(verktyg("cacherensa"), false) }
+                    Button("Rensa") { oppna(verktyg("cacherensa"), false) }
                         .buttonStyle(TemaKnapp(farg: Tema.gul))
                 }
                 liten(nummer: "02 // LAGRING", farg: Tema.bla, titel: "Ledigt", varde: "\(Int(data.ledigGB)) GB", vardeFarg: Tema.gron,
                       text: "av \(Int(data.totalGB)) GB på Macintosh HD.") {
                     Spacer()
-                    Button("STORA FILER") { oppna(verktyg("stora"), true) }
+                    Button("Stora filer") { oppna(verktyg("stora"), true) }
                         .buttonStyle(TemaKnapp(farg: Tema.gron))
                 }
                 liten(nummer: "03 // SKYDD", farg: Tema.rosa, titel: "Skydd", varde: "\(data.skyddOK)/\(data.skydd.count)",
                       vardeFarg: data.allaOK ? Tema.gron : Tema.gul,
                       text: "FileVault, brandvägg, SIP och Gatekeeper.") {
                     Spacer()
-                    Button("BEHÖRIGHETER") { oppna(verktyg("behorigheter"), true) }
+                    Button("Behörigheter") { oppna(verktyg("behorigheter"), true) }
                         .buttonStyle(TemaKnapp(farg: Tema.gron))
                 }
             }
@@ -115,7 +115,7 @@ struct OversiktVy: View {
 
         return Kort {
             Text("Macintosh HD: lagring").font(.system(size: 20)).foregroundColor(Tema.beige)
-            Text("\(Int(total - data.ledigGB)) GB ANVÄNT · \(Int(data.ledigGB)) GB LEDIGT")
+            Text("\(Int(total - data.ledigGB)) GB använt · \(Int(data.ledigGB)) GB ledigt")
                 .font(Tema.mono(11)).foregroundColor(Tema.gra).padding(.top, 4)
             GeometryReader { geo in
                 HStack(spacing: 0) {
@@ -128,9 +128,9 @@ struct OversiktVy: View {
             .overlay(RoundedRectangle(cornerRadius: 3).stroke(Tema.kant, lineWidth: 1))
             .padding(.top, 20)
             HStack(spacing: 20) {
-                etikett(Tema.bla, "ANVÄNT")
-                etikett(Tema.gul, "CACHE · \(cacheText)")
-                etikett(Tema.kant, "LEDIGT")
+                etikett(Tema.bla, "Använt")
+                etikett(Tema.gul, "Cache · \(cacheText)")
+                etikett(Tema.kant, "Ledigt")
             }
             .padding(.top, 14)
         }

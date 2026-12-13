@@ -8,7 +8,7 @@ struct Sidomeny: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(alignment: .firstTextBaseline) {
-                Text("CORECARE 64")
+                Text("CoreCare")
                     .font(Tema.rubrik(32))
                     .foregroundColor(Tema.beige)
                 Spacer()
@@ -25,17 +25,17 @@ struct Sidomeny: View {
                 .frame(maxWidth: .infinity)
                 .padding(.bottom, 8)
 
-            rad(.oversikt, ikon: "square.grid.2x2", namn: "ÖVERSIKT", nummer: "00", farg: Tema.gron)
+            rad(.oversikt, ikon: "square.grid.2x2", namn: "Översikt", nummer: "00", farg: Tema.gron)
             ForEach(Verktyg.alla) { v in
-                rad(.verktyg(v), ikon: v.ikon, namn: v.namn.uppercased(), nummer: v.nummer, farg: v.lage.farg)
+                rad(.verktyg(v), ikon: v.ikon, namn: v.namn, nummer: v.nummer, farg: v.lage.farg)
             }
 
             Spacer()
 
             Rectangle().fill(Tema.kant).frame(height: 1)
             VStack(alignment: .leading, spacing: 8) {
-                forklaring(Tema.gron, "GRÖN = VISAR BARA")
-                forklaring(Tema.gul, "GUL = KAN ÄNDRA, FRÅGAR FÖRST")
+                forklaring(Tema.gron, "Grön = visar bara")
+                forklaring(Tema.gul, "Gul = kan ändra, frågar först")
             }
             .padding(.vertical, 16)
         }

@@ -6,7 +6,7 @@ struct VerktygVy: View {
     @ObservedObject var korare: SkriptKorare
     @State private var svar = ""
 
-    private var knapptext: String { verktyg.lage == .visar ? "KÖR" : "STARTA" }
+    private var knapptext: String { verktyg.lage == .visar ? "Kör" : "Starta" }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
@@ -16,7 +16,7 @@ struct VerktygVy: View {
                         Text("\(verktyg.nummer) // \(verktyg.lage.etikett)")
                             .font(Tema.mono(11))
                             .foregroundColor(verktyg.lage.farg)
-                        Text(verktyg.namn.uppercased())
+                        Text(verktyg.namn)
                             .font(Tema.rubrik(48))
                             .foregroundColor(Tema.beige)
                         Text(verktyg.beskrivning)
@@ -25,7 +25,7 @@ struct VerktygVy: View {
                     }
                     Spacer()
                     if korare.kor {
-                        Button("STOPPA") { korare.stoppa() }
+                        Button("Stoppa") { korare.stoppa() }
                             .buttonStyle(TemaKnapp(farg: Tema.rod))
                     } else {
                         Button(knapptext) { korare.starta(verktyg) }

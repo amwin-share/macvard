@@ -49,10 +49,10 @@ final class OversiktData: ObservableObject {
             }
 
             let lista = [
-                Skydd(namn: "FILEVAULT", text: "Krypterar hela disken", ok: status(fv, "is On")),
-                Skydd(namn: "BRANDVÄGG", text: "Stoppar okända anslutningar", ok: status(bv, "is enabled")),
+                Skydd(namn: "FileVault", text: "Krypterar hela disken", ok: status(fv, "is On")),
+                Skydd(namn: "Brandvägg", text: "Stoppar okända anslutningar", ok: status(bv, "is enabled")),
                 Skydd(namn: "SIP", text: "Skyddar systemfilerna", ok: status(sip, "status: enabled")),
-                Skydd(namn: "GATEKEEPER", text: "Kollar appar innan de öppnas", ok: status(gk, "assessments enabled")),
+                Skydd(namn: "Gatekeeper", text: "Kollar appar innan de öppnas", ok: status(gk, "assessments enabled")),
             ]
 
             let du = kommando("/usr/bin/du", ["-sk", NSHomeDirectory() + "/Library/Caches"])

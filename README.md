@@ -3,7 +3,7 @@
 **Svenska** · [English below](#english)
 
 Egna verktyg för att hålla en Mac säker och ren, utan att köpa ett städprogram.
-MacVård är sju skript för Terminalen. CoreCare for Mac är en Mac-app (SwiftUI) som kör samma skript i ett eget fönster.
+MacVård är nio verktyg för Terminalen. CoreCare for Mac är en Mac-app (SwiftUI) som kör samma skript i ett eget fönster.
 
 <!-- SKÄRMBILD: lägg en bild av CoreCare i docs/skarmbild.png och ta bort den här kommentaren. -->
 ![CoreCare for Mac: översikten](docs/skarmbild.png)
@@ -34,8 +34,10 @@ Projektet är designat och byggt med hjälp av AI (Claude). Jag bestämde vad ve
 | 5 | `storafiler.sh` | Visar de 20 största filerna i hemmappen (över 50 MB) och gamla saker i Hämtade filer (över 90 dagar). Kan visa en fil i Finder. | Nej |
 | 6 | `autostart.sh` | Visar inloggningsobjekt och bakgrundsprogram (LaunchAgents och LaunchDaemons). Kan stänga av dina egna bakgrundsprogram. | Ja, efter `ja` |
 | 7 | `avinstallera.sh` | Hittar en app och allt den lämnar efter sig på 20 ställen (inställningar, cache, bakgrundsprogram). Visar storlek. Du väljer allt eller vissa nummer. Kan också ta bort appens behörigheter. | Ja, efter `ja` |
+| 8 | `utvecklarskrap.sh` | Utvecklarskräp: filer som Xcode och andra kodverktyg lämnar efter sig (byggfiler, gamla simulatorer, npm-cache, Swift-byggen). Visar storlek och vad som är säkert. Arkiv och node_modules visas bara. | Ja, efter `ja` |
+| 9 | `halsokoll.sh` | Hälsokoll: batteriets skick och laddcykler, diskens självtest (SMART) och lediga plats, senaste Time Machine-kopian och dagar sedan omstart. Kan öppna rätt sida i Systeminställningar. | Nej |
 
-`macvard.sh` är menyn som samlar alla sju.
+`macvard.sh` är menyn som samlar alla nio.
 
 ## Krav
 
@@ -82,7 +84,7 @@ Dubbelklicka på `CoreCare/Package.swift` och tryck på ▶ (Cmd + R).
 ### Så fungerar appen
 
 * **Översikt:** visar om FileVault, brandvägg, SIP och Gatekeeper är på, ledigt diskutrymme och hur stor cachen är. Läser bara.
-* **Sidomeny** med de sju verktygen, gröna eller gula efter färgregeln.
+* **Sidomeny** med de nio verktygen, gröna eller gula efter färgregeln.
 * Appen kör skripten i en låtsas-terminal (`/usr/bin/script`). Därför syns skriptens frågor i appen, och du svarar i en textruta.
 * Skriptens färgkoder visas som färgad text. Ett skript kan stoppas med STOPPA.
 
@@ -105,6 +107,8 @@ MacVard/
 ├── storafiler.sh
 ├── autostart.sh
 ├── avinstallera.sh
+├── utvecklarskrap.sh
+├── halsokoll.sh
 └── CoreCare/           Mac-appen (Swift Package)
     ├── Package.swift
     ├── bygg-app.sh
@@ -124,7 +128,7 @@ MacVard/
 # English
 
 My own tools for keeping a Mac secure and clean, instead of buying a cleaner app.
-MacVård ("Mac care") is seven Terminal scripts. CoreCare for Mac is a macOS app (SwiftUI) that runs the same scripts in its own window.
+MacVård ("Mac care") is nine Terminal tools. CoreCare for Mac is a macOS app (SwiftUI) that runs the same scripts in its own window.
 
 ![CoreCare for Mac: overview](docs/skarmbild.png)
 
@@ -154,8 +158,10 @@ The project was designed and built with the help of AI (Claude). I decided what 
 | 5 | `storafiler.sh` | Large files: the 20 biggest files in your home folder (over 50 MB) and old items in Downloads (over 90 days). Can reveal a file in Finder. | No |
 | 6 | `autostart.sh` | Lists login items and background items (LaunchAgents and LaunchDaemons). Can disable your own LaunchAgents. | Yes, after `ja` |
 | 7 | `avinstallera.sh` | Full uninstall: finds an app and its leftovers in 20 locations (preferences, caches, background items). Shows sizes. You pick all or specific numbers. Can also reset the app's privacy permissions. | Yes, after `ja` |
+| 8 | `utvecklarskrap.sh` | Developer junk: files left by Xcode and other coding tools (build files, old simulators, npm cache, Swift builds). Shows sizes and what is safe. Archives and node_modules are only shown. | Yes, after `ja` |
+| 9 | `halsokoll.sh` | Health check: battery condition and cycle count, disk self-test (SMART) and free space, latest Time Machine backup and days since restart. Can open the right System Settings page. | No |
 
-`macvard.sh` is the menu that ties all seven together.
+`macvard.sh` is the menu that ties all nine together.
 
 ## Requirements
 
@@ -202,7 +208,7 @@ Double-click `CoreCare/Package.swift` and press ▶ (Cmd + R).
 ### How the app works
 
 * **Overview:** shows whether FileVault, firewall, SIP and Gatekeeper are on, free disk space and cache size. Read only.
-* **Sidebar** with the seven tools, green or yellow by the colour rule.
+* **Sidebar** with the nine tools, green or yellow by the colour rule.
 * The app runs the scripts in a pseudo-terminal (`/usr/bin/script`), so the scripts' questions appear in the app and you answer in a text field.
 * The scripts' ANSI colour codes are shown as coloured text. A running script can be stopped.
 

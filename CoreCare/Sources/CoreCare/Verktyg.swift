@@ -48,6 +48,12 @@ struct Verktyg: Identifiable, Hashable {
         Verktyg(id: "avinstallera", nummer: "07", namn: "Avinstallera helt", ikon: "xmark.bin",
                 skript: "avinstallera.sh", argument: [], lage: .andrar,
                 beskrivning: "Hittar en app och dess rester. Flyttar till papperskorgen bara om du skriver ja."),
+        Verktyg(id: "utvecklarskrap", nummer: "08", namn: "Utvecklarskräp", ikon: "hammer",
+                skript: "utvecklarskrap.sh", argument: [], lage: .andrar,
+                beskrivning: "Visar filer som Xcode och andra kodverktyg lämnar efter sig. Rensar bara om du svarar ja."),
+        Verktyg(id: "halsokoll", nummer: "09", namn: "Hälsokoll", ikon: "stethoscope",
+                skript: "halsokoll.sh", argument: [], lage: .visar,
+                beskrivning: "Kollar batteriet, disken, Time Machine och när Macen startades om senast."),
     ]
 }
 

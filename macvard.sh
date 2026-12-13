@@ -7,7 +7,7 @@
 #  Kör så här i Terminalen:
 #     bash ~/Documents/07_Kodprojekt/MacVard/macvard.sh
 #
-#  Menyn själv ändrar ingenting. Bara val 4, 6 och 7 kan ändra
+#  Menyn själv ändrar ingenting. Bara val 4, 6, 7 och 8 kan ändra
 #  något, och då frågar skriptet dig först.
 # ==========================================================
 
@@ -48,6 +48,8 @@ while true; do
   printf "  ${FET}5${NOLL}  Stora filer          ${GRA}(visar bara)${NOLL}\n"
   printf "  ${FET}6${NOLL}  Autostart            ${GUL}(frågar innan något stängs av)${NOLL}\n"
   printf "  ${FET}7${NOLL}  Avinstallera helt    ${GUL}(visar först, frågar innan något flyttas)${NOLL}\n"
+  printf "  ${FET}8${NOLL}  Utvecklarskräp       ${GUL}(visar först, frågar innan något rensas)${NOLL}\n"
+  printf "  ${FET}9${NOLL}  Hälsokoll            ${GRA}(visar bara)${NOLL}\n"
   printf "  ${FET}0${NOLL}  Avsluta\n\n"
   read -r -p "Välj en siffra: " VAL
 
@@ -59,7 +61,9 @@ while true; do
     5) kor storafiler.sh; vanta ;;
     6) kor autostart.sh; vanta ;;
     7) kor avinstallera.sh; vanta ;;
+    8) kor utvecklarskrap.sh; vanta ;;
+    9) kor halsokoll.sh ;;             # har en egen meny som avslutas med 0
     0|q|Q) printf "\n${GRON}Hej då! Bra jobbat med Macen. 👋${NOLL}\n\n"; exit 0 ;;
-    *) printf "\n${GUL}Skriv en siffra från 0 till 7.${NOLL}\n"; sleep 1.5 ;;
+    *) printf "\n${GUL}Skriv en siffra från 0 till 9.${NOLL}\n"; sleep 1.5 ;;
   esac
 done

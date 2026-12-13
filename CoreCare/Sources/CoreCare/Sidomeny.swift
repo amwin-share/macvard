@@ -1,6 +1,6 @@
 import SwiftUI
 
-// Menyn till vänster med alla 9 verktyg.
+// Menyn till vänster med alla 10 verktyg.
 struct Sidomeny: View {
     let vald: Sida
     let valj: (Sida) -> Void

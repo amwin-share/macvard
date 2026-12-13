@@ -54,6 +54,9 @@ struct Verktyg: Identifiable, Hashable {
         Verktyg(id: "halsokoll", nummer: "09", namn: "Hälsokoll", ikon: "stethoscope",
                 skript: "halsokoll.sh", argument: [], lage: .visar,
                 beskrivning: "Kollar batteriet, disken, Time Machine och när Macen startades om senast."),
+        Verktyg(id: "papperskorg", nummer: "10", namn: "Papperskorgen", ikon: "trash.circle",
+                skript: "papperskorg.sh", argument: [], lage: .andrar,
+                beskrivning: "Visar hur mycket papperskorgen tar. Tömmer bara om du svarar ja två gånger."),
     ]
 }
 

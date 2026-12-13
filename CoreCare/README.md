@@ -34,7 +34,7 @@ Första gången tar det ungefär en minut.
 | `Oversikt.swift` | Läser skydd, disk, cache, chip och minne (ändrar inget) |
 | `OversiktVy.swift` | Startsidan |
 | `Sidomeny.swift` | Menyn till vänster |
-| `Verktyg.swift` | Listan med de nio verktygen och var skripten ligger |
+| `Verktyg.swift` | Listan med de tio verktygen och var skripten ligger |
 | `VerktygVy.swift` | Sidan för ett verktyg, med resultat och svarsruta |
 | `SkriptKorare.swift` | Kör ett skript i en låtsas-terminal och visar färgerna |
 | `Tema.swift` | Färger, typsnitt och knappar |
